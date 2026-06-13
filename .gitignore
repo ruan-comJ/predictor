@@ -1,0 +1,123 @@
+# Quotex Predictor - .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Credentials & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+secrets/
+credentials/
+
+# Logs
+*.log
+logs/
+*.log.*
+predictor_daemon.log
+
+# Session & Cache
+session.json
+*.session
+.cache/
+.pytest_cache/
+.mypy_cache/
+.coverage/
+.tox/
+
+# Data files (generated)
+*.jsonl
+*.csv
+*.json
+!config/.env.example
+!config/*.example
+backups/
+*.bak
+*.tmp
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Distribution / Packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Type checking
+.mypy_cache/
+.pyre/
+.pyright/
+
+# Documentation build
+docs/_build/
+site/
+
+# Profiling
+*.prof
+profile/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Local overrides
+local/
+override/
+*.local
+
+# Monitoring
+.prometheus/
+metrics/
+
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Kubernetes
+*.kubeconfig
+kubeconfig
+
+# Secrets detection
+*secret*
+*credential*
+*password*
+*token*
+*api_key*
+*private_key*

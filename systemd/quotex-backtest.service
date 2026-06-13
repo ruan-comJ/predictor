@@ -1,0 +1,13 @@
+[Unit]
+Description=Quotex Predictor Daily Backtest
+After=network.target
+
+[Service]
+Type=oneshot
+User=trader
+WorkingDirectory=/home/trader/quotex-predictor/skill/scripts
+Environment=QUOTEX_EMAIL=${QUOTEX_EMAIL}
+Environment=QUOTEX_PASSWORD=${QUOTEX_PASSWORD}
+ExecStart=/home/trader/quotex-predictor/skill/scripts/run_backtest.sh --asset EURUSD_otc --deep
+StandardOutput=journal
+StandardError=journal

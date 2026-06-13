@@ -1,0 +1,22 @@
+[Unit]
+Description=Quotex M1 Predictor Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=trader
+WorkingDirectory=/home/trader/quotex-predictor/skill/scripts
+Environment=QUOTEX_EMAIL=${QUOTEX_EMAIL}
+Environment=QUOTEX_PASSWORD=${QUOTEX_PASSWORD}
+ExecStart=/home/trader/quotex-predictor/skill/scripts/run_predictor_daemon.sh EURUSD_otc --fallback GBPUSD_otc,EURCAD_otc,BRLUSD_otc
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Resource limits (adjust for ARM)
+MemoryMax=2G
+CPUQuota=200%
+
+[Install]
+WantedBy=multi-user.target

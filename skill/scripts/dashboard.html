@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quotex M1 Predictor Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🕯️ M1 Candle-Open Predictor</h1>
+            <div class="status-bar">
+                <span id="connection-status" class="status disconnected">● Desconectado</span>
+                <span id="last-update">--:--:--</span>
+                <span id="next-candle-countdown">Próxima vela: --s</span>
+            </div>
+        </header>
+
+        <main>
+            <!-- Card Principal: Predição Atual -->
+            <section class="card primary" id="current-prediction">
+                <h2>Predição Atual</h2>
+                <div class="prediction-header">
+                    <div class="asset-info">
+                        <span class="asset-symbol" id="asset-symbol">--</span>
+                        <span class="asset-price" id="asset-price">--</span>
+                    </div>
+                    <div class="direction-badge" id="direction-badge">
+                        <span class="dir-label">Direção:</span>
+                        <span class="dir-value" id="dir-value">--</span>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric">
+                        <span class="metric-label">Confidence</span>
+                        <span class="metric-value" id="confidence-score">--</span>
+                        <span class="metric-sublabel" id="confidence-label">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">MTF Score</span>
+                        <span class="metric-value" id="mtf-score">--</span>
+                        <span class="metric-sublabel" id="mtf-alignment">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">HTF Bias</span>
+                        <span class="metric-value" id="htf-bias">--</span>
+                        <span class="metric-sublabel" id="ltf-aligned">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Expiry Sugerido</span>
+                        <span class="metric-value" id="dynamic-expiry">--s</span>
+                        <span class="metric-sublabel" id="no-trade-zone"></span>
+                    </div>
+                </div>
+
+                <div class="detail-row">
+                    <div class="detail-group">
+                        <h4>Indicadores Técnicos</h4>
+                        <div class="indicators">
+                            <span class="indicator"><b>ADX:</b> <span id="adx-value">--</span></span>
+                            <span class="indicator"><b>Momentum:</b> <span id="momentum-value">--%</span></span>
+                            <span class="indicator"><b>Volatilidade:</b> <span id="volatility-value">--%</span></span>
+                            <span class="indicator"><b>Session Mult:</b> <span id="session-mult">--</span></span>
+                        </div>
+                    </div>
+                    <div class="detail-group">
+                        <h4>Níveis-Chave</h4>
+                        <div class="levels">
+                            <span class="level support"><b>Suporte:</b> <span id="support-level">--</span></span>
+                            <span class="level resistance"><b>Resistência:</b> <span id="resistance-level">--</span></span>
+                            <span class="level near" id="near-level-badge"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timing-info">
+                    <span>Vela abriu: <b id="candle-open-time">--</b></span>
+                    <span>Análise: <b id="analysis-time">--</b></span>
+                    <span>Segundos na vela: <b id="sec-into">--</b>/60</span>
+                    <span>Restam: <b id="sec-remain">--</b>s</span>
+                </div>
+            </section>
+
+            <!-- Card: Histórico Recente -->
+            <section class="card history">
+                <h2>Histórico Recente <span class="badge" id="history-count">0</span></h2>
+                <div class="table-wrapper">
+                    <table id="history-table">
+                        <thead>
+                            <tr>
+                                <th>Hora</th>
+                                <th>Asset</th>
+                                <th>Dir</th>
+                                <th>Conf</th>
+                                <th>MTF</th>
+                                <th>HTF</th>
+                                <th>Expiry</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- Preenchido via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Atualização automática a cada 2s | Sincronizado com abertura de vela M1</p>
+        </footer>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
